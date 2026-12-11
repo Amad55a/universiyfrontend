@@ -8,7 +8,7 @@ import { useLanguage } from "@/hooks/useLanguage";
 import UnicoreLogo from "@/FrontDoorSystem/components/Logo";
 import VerifyEmailStep from "./VerifyEmailStep";
 import api from "@/api/client";
-import { buildGoogleAuthUrl } from "@/api/baseUrl";
+import { API_BASE_URL, buildGoogleAuthUrl } from "@/api/baseUrl";
 import GoogleOneTap from "@/components/GoogleOneTap";
 import { Helmet } from "react-helmet-async";
 import TurnstileCaptcha from "@/components/TurnstileCaptcha";
@@ -351,9 +351,7 @@ const SignupPage = () => {
               {/* ── Duolingo-style Google button ─────────────────────────── */}
               <GoogleAuthButton
                 onClick={() => {
-                  const apiBase = buildGoogleAuthUrl(
-                    import.meta.env.VITE_API_BASE_URL ?? import.meta.env.VITE_API_URL ?? ""
-                  );
+                  const apiBase = buildGoogleAuthUrl(API_BASE_URL);
                   window.location.href = apiBase;
                 }}
                 label={t("auth.continueGoogle")}

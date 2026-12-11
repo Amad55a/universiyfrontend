@@ -43,7 +43,7 @@ describe("api client URL normalization", () => {
     await api.post("/auth/reset-password", {});
 
     expect(adapter).toHaveBeenCalledTimes(1);
-    expect(adapter.mock.calls[0][0].url).toBe("/api/v1/auth/reset-password");
+    expect(adapter.mock.calls[0][0].url).toBe("https://apii.unicores.tech/api/v1/auth/reset-password");
     expect(adapter.mock.calls[0][0].baseURL).toBe("");
   });
 
@@ -179,8 +179,8 @@ describe("api client URL normalization", () => {
     await getTodayReservations();
 
     expect(adapter.mock.calls.map(([config]) => config.url)).toEqual([
-      "/api/v1/reservations/createReserve",
-      "/api/v1/reservations/today",
+      "https://apii.unicores.tech/api/v1/reservations/createReserve",
+      "https://apii.unicores.tech/api/v1/reservations/today",
     ]);
   });
 
@@ -196,13 +196,13 @@ describe("api client URL normalization", () => {
 
     await api.post("/api/v1/reservations/createReserve", {});
 
-    expect(adapter.mock.calls[0][0].url).toBe("/api/v1/reservations/createReserve");
+    expect(adapter.mock.calls[0][0].url).toBe("https://apii.unicores.tech/api/v1/reservations/createReserve");
   });
 
   it("refreshes an expired authenticated request once using the refresh cookie", async () => {
     let protectedAttempts = 0;
     const adapter = vi.fn(async (config) => {
-      if (config.url === "/api/v1/auth/refresh-token") {
+      if (config.url === "https://apii.unicores.tech/api/v1/auth/refresh-token") {
         return {
           data: { data: { accessToken: "refreshed-access-token" } },
           status: 200,
@@ -235,9 +235,9 @@ describe("api client URL normalization", () => {
     expect(response.data).toEqual({ success: true });
     expect(protectedAttempts).toBe(2);
     expect(adapter.mock.calls.map(([config]) => config.url)).toEqual([
-      "/api/v1/private/resource",
-      "/api/v1/auth/refresh-token",
-      "/api/v1/private/resource",
+      "https://apii.unicores.tech/api/v1/private/resource",
+      "https://apii.unicores.tech/api/v1/auth/refresh-token",
+      "https://apii.unicores.tech/api/v1/private/resource",
     ]);
     expect(adapter.mock.calls.every(([config]) => config.withCredentials)).toBe(true);
   });
@@ -320,7 +320,7 @@ describe("api client URL normalization", () => {
     let refreshAttempts = 0;
     const protectedAttempts = new Map();
     const adapter = vi.fn(async (config) => {
-      if (config.url === "/api/v1/auth/refresh-token") {
+      if (config.url === "https://apii.unicores.tech/api/v1/auth/refresh-token") {
         refreshAttempts += 1;
         await new Promise((resolve) => setTimeout(resolve, 0));
         return {
@@ -349,8 +349,8 @@ describe("api client URL normalization", () => {
     ]);
 
     expect(responses.map(({ data }) => data.resource)).toEqual([
-      "/api/v1/private/one",
-      "/api/v1/private/two",
+      "https://apii.unicores.tech/api/v1/private/one",
+      "https://apii.unicores.tech/api/v1/private/two",
     ]);
     expect(refreshAttempts).toBe(1);
     expect([...protectedAttempts.values()]).toEqual([2, 2]);
@@ -360,7 +360,7 @@ describe("api client URL normalization", () => {
     let protectedAttempts = 0;
     let refreshAttempts = 0;
     const adapter = vi.fn(async (config) => {
-      if (config.url === "/api/v1/auth/refresh-token") {
+      if (config.url === "https://apii.unicores.tech/api/v1/auth/refresh-token") {
         refreshAttempts += 1;
         return { data: {}, status: 200, statusText: "OK", headers: {}, config };
       }
@@ -382,7 +382,7 @@ describe("api client URL normalization", () => {
     let protectedAttempts = 0;
     let refreshAttempts = 0;
     const adapter = vi.fn(async (config) => {
-      if (config.url === "/api/v1/auth/refresh-token") {
+      if (config.url === "https://apii.unicores.tech/api/v1/auth/refresh-token") {
         refreshAttempts += 1;
         return Promise.reject({ config, response: { status: 401, config } });
       }

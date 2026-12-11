@@ -1,4 +1,5 @@
-const DEFAULT_BACKEND_URL = "/api/v1";
+export const API_BASE_URL = "https://apii.unicores.tech/api/v1";
+export const API_ORIGIN = "https://apii.unicores.tech";
 
 export const resolveApiBaseUrl = (provided = "", host = "") => {
   const raw = String(provided ?? "").trim();
@@ -21,7 +22,7 @@ export const resolveApiBaseUrl = (provided = "", host = "") => {
     return `/${cleaned}`;
   }
 
-  return DEFAULT_BACKEND_URL;
+  return API_BASE_URL;
 };
 
 export const resolveApiOrigin = (provided = "") => {

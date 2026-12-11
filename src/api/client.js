@@ -1,8 +1,7 @@
 import axios from "axios";
-import { resolveApiBaseUrl, resolveApiOrigin } from "./baseUrl.js";
+import { API_BASE_URL, resolveApiOrigin } from "./baseUrl.js";
 
-const explicitBaseUrl = import.meta.env.VITE_API_BASE_URL ?? import.meta.env.VITE_API_URL ?? "/api/v1";
-const normalizedBaseUrl = resolveApiBaseUrl(explicitBaseUrl);
+const normalizedBaseUrl = API_BASE_URL;
 
 axios.defaults.baseURL = resolveApiOrigin(normalizedBaseUrl);
 axios.defaults.withCredentials = true;

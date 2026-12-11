@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { useAuth } from "@/context/AuthContext";
 import useLanguage from "@/hooks/useLanguage";
 import axios from "axios";
+import { API_BASE_URL } from "@/api/baseUrl";
 import {
   X, User, Mail, Lock, Camera,
   Languages, CheckCircle2, AlertCircle,
@@ -14,7 +15,7 @@ import {
 const resolvePhoto = (photo) => {
   if (!photo) return null;
   if (photo.startsWith("blob:") || photo.startsWith("http")) return photo;
-  const base = (import.meta.env.VITE_API_BASE_URL ?? import.meta.env.VITE_API_URL ?? "").replace(/\/+$/, "");
+  const base = API_BASE_URL.replace(/\/+$/, "");
   return base ? `${base}/${photo.replace(/^\/+/, "")}` : `/${photo.replace(/^\/+/, "")}`;
 };
 

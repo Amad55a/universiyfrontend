@@ -7,6 +7,7 @@ import { useNavigate }   from "react-router-dom";
 import { Heart, Bookmark, BookOpen, Clock, ChevronRight, AlertCircle, RefreshCw } from "lucide-react";
 import { useLanguage }   from "@/hooks/useLanguage";
 import { useMyLibrary, useELibrary } from "@/hooks/usee-library";
+import { API_BASE_URL } from "@/api/baseUrl";
 
 // ── Cover component ───────────────────────────────────────────────────────────
 const GRADIENTS = [
@@ -33,7 +34,7 @@ const Cover = ({ src, title, size = "md" }) => {
 
   return (
     <img
-      src={src.startsWith("http") ? src : `${import.meta.env.VITE_API_BASE_URL ?? ""}/${src.replace(/^\//, "")}`}
+      src={src.startsWith("http") ? src : `${API_BASE_URL}/${src.replace(/^\//, "")}`}
       alt={title}
       onError={() => setErr(true)}
       style={{ ...dim, borderRadius: "8px", objectFit: "cover", flexShrink: 0, boxShadow: "0 2px 8px rgba(0,0,0,0.1)" }}

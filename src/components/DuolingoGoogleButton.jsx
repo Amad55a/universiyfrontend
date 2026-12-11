@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import api, { setAccessToken } from "@/api/client";
+import { buildGoogleAuthUrl } from "@/api/baseUrl";
 
 /**
  * Duolingo-Style Tactile Google Sign-In Button Component
@@ -10,10 +11,7 @@ export default function DuolingoGoogleButton({ onSuccess, onError, label = "Cont
 
   const handleGoogleRedirect = () => {
     setLoading(true);
-    const backendUrl = import.meta.env.VITE_API_BASE_URL ?? import.meta.env.VITE_API_URL ?? "/api/v1";
-    const cleanedBase = backendUrl.replace(/\/+$/, "");
-    const googleUrl = cleanedBase.endsWith("/auth/google") ? cleanedBase : `${cleanedBase}/auth/google`;
-    window.location.href = googleUrl;
+    window.location.href = buildGoogleAuthUrl();
   };
 
   return (

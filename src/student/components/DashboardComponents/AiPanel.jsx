@@ -12,8 +12,9 @@ import {
 import api, { getAccessToken } from "@/api/client";
 import InteractiveQuiz from "@/community/meetings/InteractiveQuiz";
 import { mergeVoiceTranscript } from "./aiVoiceInput";
+import { API_BASE_URL } from "@/api/baseUrl";
 
-const BACKEND_AI_URL = `${import.meta.env.VITE_API_BASE_URL ?? ""}/ai/chat`;
+const BACKEND_AI_URL = `${API_BASE_URL}/ai/chat`;
 
 const PRIMARY_BTN_SHADOW = "0 4px 0 #1E1FAA";
 const PRIMARY_BTN_SHADOW_ACTIVE = "0 2px 0 #1E1FAA";

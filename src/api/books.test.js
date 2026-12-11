@@ -6,8 +6,8 @@ describe("getBookReadUrl", () => {
     expect(getBookReadUrl("book-id", "/api/v1/")).toBe(
       "/api/v1/books/book-id/read"
     );
-    expect(getBookReadUrl("book-id", "https://api.unicores.tech/api/v1")).toBe(
-      "https://api.unicores.tech/api/v1/books/book-id/read"
+    expect(getBookReadUrl("book-id", "https://apii.unicores.tech/api/v1")).toBe(
+      "https://apii.unicores.tech/api/v1/books/book-id/read"
     );
   });
 

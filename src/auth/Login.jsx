@@ -7,7 +7,7 @@ import { LIBRARIAN_HOME } from "@/admin/routes/adminAccess";
 import { useAuth } from "@/context/AuthContext";
 import UnicoreLogo from "@/FrontDoorSystem/components/Logo";
 import api from "@/api/client";
-import { buildGoogleAuthUrl } from "@/api/baseUrl";
+import { API_BASE_URL, buildGoogleAuthUrl } from "@/api/baseUrl";
 import GoogleOneTap from "@/components/GoogleOneTap";
 import TurnstileCaptcha from "@/components/TurnstileCaptcha";
 import { isTurnstileEnabled } from "@/config/turnstile";
@@ -156,9 +156,7 @@ const LoginPage = () => {
   };
 
   const handleGoogle = () => {
-    const apiBase = buildGoogleAuthUrl(
-      import.meta.env.VITE_API_BASE_URL ?? import.meta.env.VITE_API_URL ?? ""
-    );
+    const apiBase = buildGoogleAuthUrl(API_BASE_URL);
     window.location.href = apiBase;
   };
 

@@ -7,6 +7,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { BookOpen, Heart, Eye, Sparkles, UserCheck, Layers } from "lucide-react";
 import { useLanguage } from "@/hooks/useLanguage";
+import { API_BASE_URL } from "@/api/baseUrl";
 
 // ── Shared primary-action style ────────────────────────────────────────────────
 export const PRIMARY_BTN =
@@ -66,7 +67,7 @@ const CoverImage = ({ src, title, format }) => {
       src={
         (typeof src === "object" ? src?.url : src)?.startsWith("http")
           ? (typeof src === "object" ? src?.url : src)
-          : `${import.meta.env.VITE_API_BASE_URL ?? ""}/${(typeof src === "object" ? src?.url : src)?.replace(/^\//, "")}`
+          : `${API_BASE_URL}/${(typeof src === "object" ? src?.url : src)?.replace(/^\//, "")}`
       }
       alt={title}
       onError={() => setError(true)}

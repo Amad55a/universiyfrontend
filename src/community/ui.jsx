@@ -12,8 +12,9 @@
 // through this before using it as src/href.
 
 import React from "react";
+import { API_BASE_URL } from "@/api/baseUrl";
 
-const BASE = import.meta.env.VITE_API_BASE_URL ?? "";
+const BASE = API_BASE_URL;
 
 /** Duolingo-style primary button — used across community */
 export const BTN_PRIMARY =

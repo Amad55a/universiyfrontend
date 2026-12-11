@@ -23,6 +23,7 @@ import { io } from "socket.io-client";
 import { useNotificationStore } from "../../store/notificationStore";
 import { useAuth }     from "@/context/AuthContext";
 import { useLanguage } from "@/hooks/useLanguage";
+import { API_ORIGIN } from "@/api/baseUrl";
 
 const NotificationContext = createContext(null);
 
@@ -98,9 +99,7 @@ export const NotificationProvider = ({ children }) => {
 
     fetchNotifications?.("all", true);
 
-    const configuredApiUrl = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || "";
-    const socketUrl = import.meta.env.VITE_SOCKET_URL || import.meta.env.VITE_API_SERVER_URL || configuredApiUrl.replace(/\/api(\/v1)?\/?$/i, "") || (typeof window !== "undefined" ? window.location.origin : "");
-    const socket = io(socketUrl, {
+    const socket = io(API_ORIGIN, {
       auth:                 { token },
       transports:           ["websocket", "polling"],
       reconnectionAttempts: 10,

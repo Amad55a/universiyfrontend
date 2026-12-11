@@ -8,7 +8,8 @@ test -e .env.development.local || cp .env.example .env.development.local
 npm run dev
 ```
 
-Vite serves the app at `http://localhost:5173`. Set `VITE_API_BASE_URL` in
-`.env.development.local` to `http://localhost:8080/api/v1` to use the local
-backend. For the complete backend, MongoDB, Turnstile, authentication, and PDF
-setup, see [the local development guide](../universitybackend-/LOCAL_DEVELOPMENT.md).
+Vite serves the app at `http://localhost:5173`. API and socket requests use
+`https://apii.unicores.tech` from `src/api/baseUrl.js`; no Vercel environment
+variable is required. For the complete backend, MongoDB, Turnstile,
+authentication, and PDF setup, see
+[the local development guide](../backendunic/LOCAL_DEVELOPMENT.md).

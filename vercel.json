@@ -131,7 +131,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://api.unicores.tech/api/:path*"
+      "destination": "https://apii.unicores.tech/api/:path*"
     },
     {
       "source": "/robots.txt",
